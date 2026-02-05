@@ -1,0 +1,38 @@
+<div class="flex items-center gap-3 text-sm justify-end">
+
+  <span class="text-gray-500">
+    Mostrando {{ pageStart() }}-{{ pageEnd() }} de {{ totalItems }}
+  </span>
+
+  <div class="flex items-center gap-1">
+
+    <button
+      class="px-2 py-1 border rounded hover:bg-gray-50 disabled:opacity-40"
+      [disabled]="page() === 1"
+      (click)="prev()"
+    >
+      ◀
+    </button>
+
+    <button
+      *ngFor="let p of pages()"
+      class="px-3 py-1 border rounded"
+      [ngClass]="{
+        'bg-indigo-600 text-white border-indigo-600': p === page(),
+        'hover:bg-gray-50': p !== page()
+      }"
+      (click)="setPage(p)"
+    >
+      {{ p }}
+    </button>
+
+    <button
+      class="px-2 py-1 border rounded hover:bg-gray-50 disabled:opacity-40"
+      [disabled]="page() === totalPages()"
+      (click)="next()"
+    >
+      ▶
+    </button>
+
+  </div>
+</div>
